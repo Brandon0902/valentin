@@ -1,0 +1,668 @@
+@import url("https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&display=swap");
+
+*,
+*::after,
+*::before { padding: 0; margin: 0; box-sizing: border-box; }
+
+:root{
+  --rotate-speed: 26s;
+
+  --paper-white: #ffffff;
+  --paper-white-2:#f4f4f6;
+
+  --accent-black:#0c0c12;
+  --accent-black-2:#171724;
+
+  --bow1:#ff7bbd;
+  --bow2:#ff9ed0;
+
+  --fl-speed: 0.8s;
+}
+
+body{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  min-height:100vh;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  background: radial-gradient(1200px 700px at 25% 15%, #fff6, transparent 60%),
+              radial-gradient(1000px 650px at 70% 90%, #fff4, transparent 60%),
+              linear-gradient(135deg, #ffe3ef, #ffd1e6);
+}
+
+.stage{
+  width:min(900px, 92vw);
+  height:min(560px, 84vh);
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+
+.scene{
+  width:100%;
+  height:100%;
+  position:relative;
+  display:grid;
+  place-items:center;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+/* =========================
+   REGALO PRO
+========================= */
+.giftPro{
+  position:absolute;
+  display:grid;
+  place-items:center;
+  gap:12px;
+  z-index:5;
+  transform: translateY(14px);
+  filter: drop-shadow(0 25px 30px rgba(0,0,0,.25));
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+/* 👇 Subimos el texto para que no lo tape el regalo */
+.giftHint{
+  position:absolute;
+  top: -86px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Mountains of Christmas", serif;
+  font-weight:700;
+  font-size: 30px;
+  color: #ff2d7a;
+  text-shadow: 0 10px 25px rgba(0,0,0,.25);
+  background: rgba(255,255,255,.86);
+  border: 1px solid rgba(0,0,0,.06);
+  padding: 10px 16px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+
+.cube-container{
+  width: 220px;
+  height: 220px;
+  perspective: 700px;
+}
+
+.cube{
+  width:100%;
+  height:100%;
+  transform-style: preserve-3d;
+  transform: rotateX(-28deg) rotateY(45deg);
+  animation: rotate var(--rotate-speed) infinite linear;
+  transition: transform .6s ease;
+  position:relative;
+}
+
+@keyframes rotate{
+  from { transform: rotateX(-28deg) rotateY(45deg) rotateY(-45deg); }
+  to   { transform: rotateX(-28deg) rotateY(45deg) rotateY(405deg); }
+}
+
+/* ✅ Papel blanco + patrón negro suave + cintas negras (más pro) */
+.cube > div{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border: 1.5px solid rgba(0,0,0,.75);
+  border-radius: 12px;
+
+  /* capas: cintas + patrón + base blanca */
+  background:
+    /* cinta vertical */
+    linear-gradient(90deg,
+      transparent 0 44%,
+      rgba(0,0,0,.78) 44% 56%,
+      transparent 56% 100%
+    ),
+    /* cinta horizontal */
+    linear-gradient(0deg,
+      transparent 0 44%,
+      rgba(0,0,0,.78) 44% 56%,
+      transparent 56% 100%
+    ),
+    /* patrón suave */
+    repeating-linear-gradient(45deg,
+      rgba(0,0,0,.08) 0 10px,
+      transparent 10px 22px
+    ),
+    /* base */
+    linear-gradient(135deg, var(--paper-white), var(--paper-white-2));
+
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.35),
+    inset 0 -18px 28px rgba(0,0,0,.12);
+}
+
+/* tiras del borde superior */
+.cube > div.lil{
+  height: 10%;
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(45deg, rgba(0,0,0,.10) 0 10px, transparent 10px 20px),
+    linear-gradient(135deg, var(--paper-white), var(--paper-white-2));
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.18);
+}
+
+.top{ transform: rotateX(90deg) translateZ(110px); }
+.bottom{
+  transform: rotateX(-90deg) translateZ(112px);
+  box-shadow: 0 0 20em 55em rgba(0,0,0,.35);
+  z-index:-20;
+}
+.front{ transform: translateZ(110px); transform-origin: bottom; }
+.back{ transform: rotateY(180deg) translateZ(110px); transform-origin: bottom; }
+.left{ transform: rotateY(-90deg) translateZ(110px); transform-origin: bottom; }
+.right{ transform: rotateY(90deg) translateZ(110px); transform-origin: bottom; }
+
+.top-front{ transform: translateZ(110px); }
+.top-back{ transform: rotateY(180deg) translateZ(110px); }
+.top-left{ transform: rotateY(-90deg) translateZ(110px); }
+.top-right{ transform: rotateY(90deg) translateZ(110px); }
+
+.other{
+  background:none !important;
+  border:none !important;
+  display:flex !important;
+  place-items:center;
+  place-content:center;
+  position:absolute;
+}
+
+/* moño rosita */
+.bowBtn{
+  font-size: 5.3em;
+  cursor:pointer;
+  transform: translateX(-52px) translateY(-112px) rotateX(60deg) rotateY(-45deg);
+  filter: drop-shadow(0 16px 20px rgba(0,0,0,.25));
+  transition: transform .25s ease;
+}
+.bowBtn:active{
+  transform: translateX(-52px) translateY(-112px) rotateX(60deg) rotateY(-45deg) scale(.96);
+}
+
+.sparkleTop{
+  font-size: 24px;
+  transform: translateX(30px) translateY(-120px) rotateX(60deg) rotateY(-45deg);
+  opacity:.9;
+  animation: sparkle 1.2s ease-in-out infinite alternate;
+}
+@keyframes sparkle{
+  from{ transform: translateX(30px) translateY(-120px) rotateX(60deg) rotateY(-45deg) scale(.95); opacity:.65;}
+  to{ transform: translateX(30px) translateY(-120px) rotateX(60deg) rotateY(-45deg) scale(1.08); opacity:1;}
+}
+
+/* ====== ABRIR CAJA ====== */
+.scene.is-opening .cube{ animation-play-state: paused; }
+
+.scene.is-opening .cube .bowBtn{
+  animation: fly-up-bow .7s forwards;
+}
+@keyframes fly-up-bow{
+  100%{
+    transform: translateX(-52px) translateY(-250px) rotateX(60deg) rotateY(-45deg);
+    opacity:0.15;
+  }
+}
+
+.scene.is-opening .cube .top{ animation: fly-up .7s forwards; }
+@keyframes fly-up{ 100%{ transform: rotateX(90deg) translateZ(250px);} }
+
+.scene.is-opening .cube .top-back{ animation: fly-up-top-back .7s forwards; }
+@keyframes fly-up-top-back{ 100%{ transform: rotateY(180deg) translateZ(110px) translateY(-140px);} }
+
+.scene.is-opening .cube .top-left{ animation: fly-up-top-left .7s forwards; }
+@keyframes fly-up-top-left{ 100%{ transform: rotateY(-90deg) translateZ(110px) translateY(-140px);} }
+
+.scene.is-opening .cube .top-right{ animation: fly-up-top-right .7s forwards; }
+@keyframes fly-up-top-right{ 100%{ transform: rotateY(90deg) translateZ(110px) translateY(-140px);} }
+
+.scene.is-opening .cube .top-front{ animation: fly-up-top-front .7s forwards; }
+@keyframes fly-up-top-front{ 100%{ transform: translateZ(110px) translateY(-140px);} }
+
+.scene.is-opening .cube .front{ animation: front-drop .7s forwards; }
+@keyframes front-drop{ 100%{ transform: translateZ(110px) rotateX(-90deg);} }
+
+.scene.is-opening .cube .back{ animation: back-drop .7s forwards; }
+@keyframes back-drop{ 100%{ transform: rotateY(180deg) translateZ(110px) rotateX(-90deg);} }
+
+.scene.is-opening .cube .left{ animation: left-drop .7s forwards; }
+@keyframes left-drop{ 100%{ transform: rotateY(-90deg) translateZ(110px) rotateX(-90deg);} }
+
+.scene.is-opening .cube .right{ animation: right-drop .7s forwards; }
+@keyframes right-drop{ 100%{ transform: rotateY(90deg) translateZ(110px) rotateX(-90deg);} }
+
+.scene.is-opening .giftPro{
+  animation: giftFade 1s ease forwards;
+  animation-delay: 1.0s;
+}
+@keyframes giftFade{
+  to{ opacity:0; transform: translateY(30px) scale(.94); }
+}
+
+/* =========================
+   RAMO + FONDO LOVE
+========================= */
+.bouquetScene{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  pointer-events:none;
+  transition: opacity 1s cubic-bezier(.2,.9,.2,1);
+  overflow:hidden;
+}
+.scene.is-revealed .bouquetScene{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.loveBg{
+  position:absolute;
+  inset:-40px;
+  background:
+    radial-gradient(900px 500px at 20% 15%, rgba(255,255,255,.28), transparent 60%),
+    radial-gradient(900px 520px at 80% 70%, rgba(255,255,255,.18), transparent 60%),
+    radial-gradient(600px 320px at 50% 45%, rgba(255,45,122,.22), transparent 60%),
+    linear-gradient(135deg, #1a0014, #24001c 35%, #2a0030 65%, #130015);
+  filter: saturate(1.2) contrast(1.05);
+}
+.loveBg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,90,165,.20), transparent 40%),
+    radial-gradient(circle at 70% 60%, rgba(179,91,255,.18), transparent 42%),
+    radial-gradient(circle at 60% 35%, rgba(255,182,213,.14), transparent 40%);
+  mix-blend-mode: screen;
+}
+
+.hearts{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+.heart{
+  position:absolute;
+  font-size: 18px;
+  opacity: .0;
+  filter: drop-shadow(0 10px 12px rgba(0,0,0,.35));
+  animation: floatUp var(--dur) linear infinite;
+}
+@keyframes floatUp{
+  0%   { transform: translateY(30vh) translateX(0) scale(.85); opacity:0; }
+  10%  { opacity:.9; }
+  60%  { opacity:.75; }
+  100% { transform: translateY(-120vh) translateX(var(--drift)) scale(1.25); opacity:0; }
+}
+
+/* =========================
+   TULIPANES (igual que antes)
+========================= */
+.flowers{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  transform: translateX(-50%) scale(0.7);
+  z-index:2;
+}
+.flower{ position:absolute; bottom:15vmin; transform-origin: bottom center; z-index:50; }
+.flower--1{ animation: moving-flower-1 4s linear infinite; }
+.flower--2{ left:50%; transform: rotate(20deg); animation: moving-flower-2 4s linear infinite; }
+.flower--3{ left:50%; transform: rotate(-15deg); animation: moving-flower-3 4s linear infinite; }
+.flower--4{ left:-25%; z-index:-6; transform: rotate(10deg); animation: moving-flower-4 3.5s linear infinite; }
+.flower--5{ left:75%; z-index:-7; transform: rotate(-25deg); animation: moving-flower-5 4.5s linear infinite; }
+
+.flower__leafs{ position: relative; animation: blooming-flower 2s backwards; }
+.flower__leafs--1{ animation-delay: 1.1s; }
+.flower__leafs--2{ animation-delay: 1.4s; }
+.flower__leafs--3{ animation-delay: 1.7s; }
+.flower__leafs--4{ animation-delay: 2.0s; }
+.flower__leafs--5{ animation-delay: 2.0s; }
+
+.flower__leaf{
+  position:absolute;
+  bottom:0;
+  left:50%;
+  width:9vmin;
+  height:15vmin;
+  background: radial-gradient(circle at 50% 20%, #f4e0ff 0%, #e0b3ff 24%, #a259e6 48%, #6c0a4e 75%, #1a0033 100%);
+  border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+  transform-origin: bottom center;
+  opacity:.97;
+  z-index:2;
+  border:1.5px solid rgba(95,168,230,.55);
+  box-shadow: 0 0 1vmin rgba(95,168,230,.6), inset 0 0 1.5vmin rgba(0,17,51,.75);
+}
+.flower__leaf--1{ transform: translate(-50%, -5%) rotate(-22deg); z-index:1; }
+.flower__leaf--2{ transform: translate(-50%, -5%) rotate(22deg);  z-index:1; }
+.flower__leaf--3{ transform: translate(-50%, -10%) rotate(0deg);  z-index:2; }
+.flower__leaf--4,.flower__leaf--5,.flower__leaf--6{
+  width:7vmin; height:12vmin;
+  background: radial-gradient(circle at 50% 20%, #fff3ff 0%, #f4e0ff 30%, #c89bff 60%, #6c0a4e 92%);
+  border:1px solid rgba(0,17,51,.8);
+  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+  box-shadow: 0 0 .8vmin rgba(179,224,255,.55), inset 0 0 1vmin rgba(95,168,230,.5);
+  z-index:3;
+}
+.flower__leaf--4{ transform: translate(-50%, -8%) rotate(-10deg); }
+.flower__leaf--5{ transform: translate(-50%, -8%) rotate(10deg); }
+.flower__leaf--6{ transform: translate(-50%, -12%) rotate(0deg); }
+
+.flower__center{
+  position:absolute;
+  left:-2vmin;
+  top:-2vmin;
+  width:4vmin;
+  height:4vmin;
+  border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, #e0b3ff 0%, #a259e6 80%, #4b0066 100%);
+  border: 2px solid #a259e6;
+  box-shadow: 0 0 1vmin rgba(224,179,255,.8), inset 0 0 1vmin rgba(75,0,102,.8);
+}
+
+.flower__line{
+  height:55vmin;
+  width:2vmin;
+  background-image:
+    linear-gradient(to left, rgb(0,0,0,.3), transparent, rgba(255,255,255,.2)),
+    linear-gradient(to top, transparent 10%, #2d5016, #4a7c23, #6b8e23);
+  box-shadow: inset 0 0 2px rgba(0,0,0,.7);
+  animation: grow-flower-tree 4s backwards;
+}
+.flower--1 .flower__line{ height:70vmin; }
+.flower--2 .flower__line{ height:60vmin; }
+.flower--4 .flower__line{ height:90vmin; }
+.flower--5 .flower__line{ height:85vmin; }
+
+.flower__line__leaf{
+  --w:8vmin; --h: calc(var(--w) + 3vmin);
+  position:absolute; top:20%; left:90%;
+  width:var(--w); height:var(--h);
+  border-top-right-radius: var(--h);
+  border-bottom-left-radius: var(--h);
+  background-image: linear-gradient(to top, rgba(45,80,22,.6), #4a7c23, #6b8e23);
+  box-shadow: inset 0 0 1vmin rgba(0,0,0,.3);
+}
+.flower__line__leaf--1{ transform: rotate(70deg) rotateY(30deg); }
+.flower__line__leaf--2{ top:45%; transform: rotate(70deg) rotateY(30deg); }
+.flower__line__leaf--3,.flower__line__leaf--4{
+  border-top-right-radius:0; border-bottom-left-radius:0;
+  border-top-left-radius: var(--h);
+  border-bottom-right-radius: var(--h);
+  left:-460%; top:12%;
+  transform: rotate(-70deg) rotateY(30deg);
+}
+.flower__line__leaf--4{ top:40%; }
+
+.flower__light{
+  position:absolute;
+  bottom:0vmin;
+  width:.8vmin; height:.8vmin;
+  background:#fff;
+  border-radius:50%;
+  filter: blur(.1vmin);
+  animation: tulip-light 6s linear infinite backwards;
+  box-shadow: 0 0 1vmin rgba(255,255,255,.8);
+}
+.flower__light--1{ left:-2vmin; animation-delay: 1s; }
+.flower__light--2{ left:3vmin;  animation-delay: .5s; }
+.flower__light--3{ left:-6vmin; animation-delay: .3s; }
+.flower__light--4{ left:6vmin;  animation-delay: .9s; }
+.flower__light--5{ left:-1vmin; animation-delay: 1.5s; }
+.flower__light--6{ left:-4vmin; animation-delay: 3s; }
+.flower__light--7{ left:3vmin;  animation-delay: 2s; }
+.flower__light--8{ left:-6vmin; animation-delay: 3.5s; }
+
+@keyframes tulip-light{
+  0%{ opacity:0; transform: translateY(0vmin) rotate(0deg); }
+  20%{ opacity:1; transform: translateY(-3vmin) translateX(-1vmin) rotate(45deg); }
+  40%{ opacity:1; transform: translateY(-8vmin) translateX(1vmin) rotate(90deg); }
+  60%{ transform: translateY(-12vmin) translateX(-1vmin) rotate(135deg); }
+  80%{ transform: translateY(-16vmin) translateX(2vmin) rotate(180deg); opacity:.5; }
+  100%{ transform: translateY(-25vmin) rotate(225deg); opacity:0; }
+}
+
+@keyframes moving-flower-1{ 0%,100%{ transform: rotate(2deg);} 50%{ transform: rotate(-2deg);} }
+@keyframes moving-flower-2{ 0%,100%{ transform: rotate(18deg);} 50%{ transform: rotate(14deg);} }
+@keyframes moving-flower-3{ 0%,100%{ transform: rotate(-18deg);} 50%{ transform: rotate(-20deg) rotateY(-10deg);} }
+@keyframes moving-flower-4{ 0%,100%{ transform: rotate(9deg);} 50%{ transform: rotate(12deg) rotateY(9deg);} }
+@keyframes moving-flower-5{ 0%,100%{ transform: rotate(-5deg);} 50%{ transform: rotate(-11deg) rotateY(5deg);} }
+@keyframes grow-flower-tree{ 0%{ height:0; border-radius: 1vmin; } }
+@keyframes blooming-flower{ 0%{ transform: scale(0); } }
+
+/* =========================
+   RAMO (arriba de la nota)
+========================= */
+.ramo{
+  position:absolute;
+  bottom:-10vmin;
+  left:50%;
+  transform: translateX(-50%);
+  z-index:6;             /* 👈 arriba de la nota */
+  pointer-events:none;
+  opacity:0;
+  transition: opacity 1.2s cubic-bezier(.4,0,.2,1);
+}
+.scene.is-revealed .ramo{ opacity:1; }
+.ramo img{ width:60vmin; height:auto; display:block; }
+
+.montes{
+  position:absolute;
+  left:0; right:0; bottom:-10px;
+  width:100%;
+  height:60px;
+  pointer-events:none;
+  display:flex;
+  justify-content:space-between;
+  opacity:0;
+  transition: opacity 1.2s cubic-bezier(.4,0,.2,1);
+  z-index:7;
+}
+.scene.is-revealed .montes{ opacity:1; }
+.monte-izq{ margin-left:-30px; }
+.monte-der{ margin-right:-30px; }
+
+/* =========================
+   NOTA “METIDA” EN EL RAMO
+========================= */
+.noteTag{
+  position:absolute;
+  left: 50%;
+  bottom: 20vmin; /* 👈 la empujamos hacia el papel del ramo */
+  transform: translateX(-50%) translateY(28px) scale(.86);
+  z-index:5;      /* 👈 debajo del ramo para que se vea metida */
+  border:none;
+  background: transparent;
+  cursor:pointer;
+  opacity:0;
+  pointer-events:none;
+  transition: opacity .6s ease;
+}
+
+.scene.is-revealed .noteTag{
+  animation: notePop 1.1s cubic-bezier(.2, .95, .2, 1) forwards;
+  animation-delay: 1.6s;
+  pointer-events:auto;
+}
+
+@keyframes notePop{
+  0%{ opacity:0; transform: translateX(-50%) translateY(44px) scale(.6); }
+  70%{ opacity:1; transform: translateX(-50%) translateY(24px) scale(1.03); }
+  100%{ opacity:1; transform: translateX(-50%) translateY(28px) scale(1); }
+}
+
+.noteClip{
+  width: 52px;
+  height: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,.2));
+  border: 1px solid rgba(0,0,0,.25);
+  border-radius: 10px;
+  margin: 0 auto -8px;
+  filter: drop-shadow(0 12px 12px rgba(0,0,0,.25));
+}
+
+/* el papel */
+.notePaper{
+  width: min(320px, 86vw);
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow: 0 22px 60px rgba(0,0,0,.35);
+  border-radius: 20px;
+  padding: 16px 16px 12px;
+  backdrop-filter: blur(10px);
+  position:relative;
+}
+.notePaper::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(0,0,0,.06), transparent 45%, rgba(0,0,0,.08));
+  pointer-events:none;
+}
+
+/* ✅ Mensaje flotante “Ábreme” */
+.openFloat{
+  position:absolute;
+  left: 50%;
+  top: -22px;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.88);
+  border: 1px solid rgba(0,0,0,.10);
+  box-shadow: 0 18px 40px rgba(0,0,0,.25);
+  font-family: "Mountains of Christmas", serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: #ff2d7a;
+  animation: floatBadge 1.05s ease-in-out infinite;
+}
+.openFloat::after{
+  content:"";
+  position:absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid rgba(255,255,255,.88);
+  filter: drop-shadow(0 10px 12px rgba(0,0,0,.16));
+}
+
+@keyframes floatBadge{
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%     { transform: translateX(-50%) translateY(-10px); }
+}
+
+.noteHeader{
+  font-weight: 900;
+  color:#111;
+  letter-spacing:.3px;
+  margin-bottom:8px;
+}
+.notePreview{
+  font-size: 14px;
+  line-height:1.35;
+  color:#1a1a1a;
+  opacity:.88;
+  max-height: 3.8em;
+  overflow:hidden;
+}
+
+/* “Ábreme” saltando dentro de la nota */
+.openMe{
+  margin-top: 10px;
+  display:flex;
+  justify-content:flex-end;
+}
+.openMe span{
+  font-family: "Mountains of Christmas", serif;
+  font-weight:700;
+  font-size: 20px;
+  color: #ff2d7a;
+  text-shadow: 0 10px 20px rgba(0,0,0,.25);
+  animation: jump 0.9s ease-in-out infinite;
+}
+@keyframes jump{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-7px); }
+}
+
+/* =========================
+   CARTA GRANDE (modal)
+========================= */
+.letterOverlay{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  background: rgba(0,0,0,.55);
+  opacity:0;
+  pointer-events:none;
+  transition: opacity .25s ease;
+  z-index:50;
+}
+.letterOverlay.is-open{
+  opacity:1;
+  pointer-events:auto;
+}
+.letter{
+  width: min(680px, 92vw);
+  background: rgba(255,255,255,.96);
+  border-radius: 26px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.35);
+  border: 1px solid rgba(255,255,255,.2);
+  padding: 22px 22px 18px;
+  transform: translateY(18px) scale(.94);
+  opacity:0;
+  transition: transform .25s ease, opacity .25s ease;
+  position:relative;
+}
+.letterOverlay.is-open .letter{
+  transform: translateY(0) scale(1);
+  opacity:1;
+}
+.letterClose{
+  position:absolute;
+  top:12px;
+  right:12px;
+  border:none;
+  background: rgba(0,0,0,.08);
+  width:38px;
+  height:38px;
+  border-radius: 12px;
+  cursor:pointer;
+  font-size:16px;
+}
+.letterTitle{
+  margin: 4px 0 10px;
+  font-size: 22px;
+  font-weight: 900;
+  color:#111;
+}
+.letterBody{
+  font-size: 16px;
+  line-height: 1.55;
+  color:#1a1a1a;
+  opacity:.92;
+}
+.letterSeal{
+  margin-top: 14px;
+  font-size: 22px;
+  text-align:center;
+}
+
+/* responsive */
+@media (max-width: 520px){
+  .cube-container{ width: 200px; height:200px; }
+  .giftHint{ font-size:26px; top:-78px; }
+}

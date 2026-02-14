@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>💝 Regalo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage">
+    <div class="scene" id="scene">
+
+      <!-- =======================
+           REGALO PRO (CUBO 3D)
+      ======================== -->
+      <section class="giftPro" id="giftPro" aria-label="Regalo">
+        <div class="giftHint">Pícale al moño 🎀</div>
+
+        <div class="cube-container">
+          <div class="cube" id="cube" aria-label="Caja regalo">
+            <div class="top"></div>
+
+            <div class="lil top-right"></div>
+            <div class="lil top-left"></div>
+            <div class="lil top-back"></div>
+            <div class="lil top-front"></div>
+
+            <div class="front"></div>
+            <div class="back"></div>
+            <div class="left"></div>
+            <div class="right"></div>
+            <div class="bottom"></div>
+
+            <!-- Moño rosita (clickeable) -->
+            <button class="other bowBtn" id="bowBtn" aria-label="Abrir regalo">
+              🎀
+            </button>
+
+            <div class="other sparkleTop" aria-hidden="true">✨</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================
+           RAMO + CARTA
+      ======================== -->
+      <section class="bouquetScene" id="bouquetScene" aria-hidden="true">
+        <div class="loveBg" aria-hidden="true"></div>
+
+        <!-- corazones flotando -->
+        <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+        <!-- Tulipanes -->
+        <div class="flowers">
+          <div class="flower flower--1">
+            <div class="flower__leafs flower__leafs--1">
+              <div class="flower__leaf flower__leaf--1"></div>
+              <div class="flower__leaf flower__leaf--2"></div>
+              <div class="flower__leaf flower__leaf--3"></div>
+              <div class="flower__leaf flower__leaf--4"></div>
+              <div class="flower__leaf flower__leaf--5"></div>
+              <div class="flower__leaf flower__leaf--6"></div>
+              <div class="flower__center"></div>
+
+              <div class="flower__light flower__light--1"></div>
+              <div class="flower__light flower__light--2"></div>
+              <div class="flower__light flower__light--3"></div>
+              <div class="flower__light flower__light--4"></div>
+              <div class="flower__light flower__light--5"></div>
+              <div class="flower__light flower__light--6"></div>
+              <div class="flower__light flower__light--7"></div>
+              <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower__line">
+              <div class="flower__line__leaf flower__line__leaf--1"></div>
+              <div class="flower__line__leaf flower__line__leaf--2"></div>
+              <div class="flower__line__leaf flower__line__leaf--3"></div>
+              <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+          </div>
+
+          <div class="flower flower--2">
+            <div class="flower__leafs flower__leafs--2">
+              <div class="flower__leaf flower__leaf--1"></div>
+              <div class="flower__leaf flower__leaf--2"></div>
+              <div class="flower__leaf flower__leaf--3"></div>
+              <div class="flower__leaf flower__leaf--4"></div>
+              <div class="flower__leaf flower__leaf--5"></div>
+              <div class="flower__leaf flower__leaf--6"></div>
+              <div class="flower__center"></div>
+
+              <div class="flower__light flower__light--1"></div>
+              <div class="flower__light flower__light--2"></div>
+              <div class="flower__light flower__light--3"></div>
+              <div class="flower__light flower__light--4"></div>
+              <div class="flower__light flower__light--5"></div>
+              <div class="flower__light flower__light--6"></div>
+              <div class="flower__light flower__light--7"></div>
+              <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower__line">
+              <div class="flower__line__leaf flower__line__leaf--1"></div>
+              <div class="flower__line__leaf flower__line__leaf--2"></div>
+              <div class="flower__line__leaf flower__line__leaf--3"></div>
+              <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+          </div>
+
+          <div class="flower flower--3">
+            <div class="flower__leafs flower__leafs--3">
+              <div class="flower__leaf flower__leaf--1"></div>
+              <div class="flower__leaf flower__leaf--2"></div>
+              <div class="flower__leaf flower__leaf--3"></div>
+              <div class="flower__leaf flower__leaf--4"></div>
+              <div class="flower__leaf flower__leaf--5"></div>
+              <div class="flower__leaf flower__leaf--6"></div>
+              <div class="flower__center"></div>
+
+              <div class="flower__light flower__light--1"></div>
+              <div class="flower__light flower__light--2"></div>
+              <div class="flower__light flower__light--3"></div>
+              <div class="flower__light flower__light--4"></div>
+              <div class="flower__light flower__light--5"></div>
+              <div class="flower__light flower__light--6"></div>
+              <div class="flower__light flower__light--7"></div>
+              <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower__line">
+              <div class="flower__line__leaf flower__line__leaf--1"></div>
+              <div class="flower__line__leaf flower__line__leaf--2"></div>
+              <div class="flower__line__leaf flower__line__leaf--3"></div>
+              <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+          </div>
+
+          <div class="flower flower--4">
+            <div class="flower__leafs flower__leafs--4">
+              <div class="flower__leaf flower__leaf--1"></div>
+              <div class="flower__leaf flower__leaf--2"></div>
+              <div class="flower__leaf flower__leaf--3"></div>
+              <div class="flower__leaf flower__leaf--4"></div>
+              <div class="flower__leaf flower__leaf--5"></div>
+              <div class="flower__leaf flower__leaf--6"></div>
+              <div class="flower__center"></div>
+
+              <div class="flower__light flower__light--1"></div>
+              <div class="flower__light flower__light--2"></div>
+              <div class="flower__light flower__light--3"></div>
+              <div class="flower__light flower__light--4"></div>
+              <div class="flower__light flower__light--5"></div>
+              <div class="flower__light flower__light--6"></div>
+              <div class="flower__light flower__light--7"></div>
+              <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower__line">
+              <div class="flower__line__leaf flower__line__leaf--1"></div>
+              <div class="flower__line__leaf flower__line__leaf--2"></div>
+              <div class="flower__line__leaf flower__line__leaf--3"></div>
+              <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+          </div>
+
+          <div class="flower flower--5">
+            <div class="flower__leafs flower__leafs--5">
+              <div class="flower__leaf flower__leaf--1"></div>
+              <div class="flower__leaf flower__leaf--2"></div>
+              <div class="flower__leaf flower__leaf--3"></div>
+              <div class="flower__leaf flower__leaf--4"></div>
+              <div class="flower__leaf flower__leaf--5"></div>
+              <div class="flower__leaf flower__leaf--6"></div>
+              <div class="flower__center"></div>
+
+              <div class="flower__light flower__light--1"></div>
+              <div class="flower__light flower__light--2"></div>
+              <div class="flower__light flower__light--3"></div>
+              <div class="flower__light flower__light--4"></div>
+              <div class="flower__light flower__light--5"></div>
+              <div class="flower__light flower__light--6"></div>
+              <div class="flower__light flower__light--7"></div>
+              <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower__line">
+              <div class="flower__line__leaf flower__line__leaf--1"></div>
+              <div class="flower__line__leaf flower__line__leaf--2"></div>
+              <div class="flower__line__leaf flower__line__leaf--3"></div>
+              <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NOTA (va detrás del ramo para verse "metida") -->
+        <button class="noteTag" id="noteTag" aria-label="Abrir carta">
+          <div class="openFloat" aria-hidden="true">Ábreme</div>
+
+          <div class="noteClip" aria-hidden="true"></div>
+          <div class="notePaper">
+            <div class="noteHeader">💌 Nota</div>
+
+            <!-- TU MENSAJE AQUÍ (preview) -->
+            <div class="notePreview">
+              Aquí va tu mensaje…
+            </div>
+
+            <div class="openMe">
+              <span>Ábreme</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- PNG del ramo (arriba de la nota) -->
+        <div class="ramo" id="ramo">
+          <img src="https://github.com/Baque2005/Organizador/blob/master/unnamed%20(1).png?raw=true" alt="Ramo">
+          <div class="montes" aria-hidden="true">
+            <svg class="monte monte-izq" viewBox="0 0 120 60" width="120" height="60">
+              <path d="M0,60 Q30,10 60,60 Q90,30 120,60 Z" fill="#4a7c23" opacity="0.85"/>
+              <path d="M10,60 Q35,25 60,60 Q80,40 110,60 Z" fill="#6b8e23" opacity="0.7"/>
+            </svg>
+            <svg class="monte monte-der" viewBox="0 0 120 60" width="120" height="60">
+              <path d="M0,60 Q30,30 60,60 Q90,10 120,60 Z" fill="#4a7c23" opacity="0.85"/>
+              <path d="M10,60 Q40,40 60,60 Q85,25 110,60 Z" fill="#8fcf5a" opacity="0.7"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Carta grande (modal) -->
+        <div class="letterOverlay" id="letterOverlay" aria-hidden="true">
+          <div class="letter" role="dialog" aria-modal="true" aria-label="Carta">
+            <button class="letterClose" id="letterClose" aria-label="Cerrar">✕</button>
+
+            <h2 class="letterTitle">PARA LA SUPER MAMI PAO💝</h2>
+
+            <!-- TU MENSAJE AQUÍ (grande) -->
+            <p class="letterBody">
+              NO ME DISTE TU DIRECCIÓN, PERO DAMELA Y ESTO ES UN CUPON POR UN REGALO, TE QUIERO MUCHO ERES UNA MUJER MUY GUAPA YO SI TE CHINEARIA TODOS LOS DIAS, NO SE AWITE PORQUE TU ERES INCREDIBOL SEPALO SEPALO.✨💞
+            </p>
+
+            <div class="letterSeal">🎀</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
